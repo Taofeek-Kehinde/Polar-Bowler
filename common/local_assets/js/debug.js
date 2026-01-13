@@ -1,0 +1,1 @@
+var _debug=false;window.onerror=function SupressError(){if(!_debug){return true}};

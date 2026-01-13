@@ -1,0 +1,1 @@
+var _gameDisplayName="Polar Bowler";var _domain="acer";try{var _gameDescription="Join Polar Bowler at Chill Pin Alley - send him sailing into pins!"}catch(e){var _gameDescription=""};

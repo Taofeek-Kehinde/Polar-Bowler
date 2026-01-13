@@ -1,0 +1,151 @@
+<!doctype html public "-//w3c//dtd xhtml 1.0 strict//en" "http://www.w3.org/tr/xhtml1/dtd/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title id="title">Extracting</title>
+	<meta http-equiv="Content-type" content="text/html; charset=utf-8">	
+	
+	<script type="text/javascript" src="../common/local_assets/js/debug.js"></script>
+	<script type="text/javascript" src="../common/local_assets/js/main.js"></script>
+	<script type="text/javascript">
+
+        function Initialize()
+        {
+            ResolutionCheck();
+            window.onClose = function(){ window.external.ExitProcess() };
+        }
+	</script>
+	
+	<style type="text/css">
+	    /* Exact duplicate of the contents in wire.css */
+	    body {font-size: 11px; font-family: Arial; margin: 0; background-color: #3959C6; width: 965px; position: absolute;}
+
+        /* header */
+        #header {position: relative; z-index: 3; width: 100%; background: url(../common/local_assets/img/wire2_header_right.jpg) repeat-x 0px 3px; height: 24px;}
+        #header img {border: none;}
+        html>body #header {height: auto; min-height: 24px;}
+
+        /* content */
+        #content {font-size: 12px; font-family: arial; position: relative; z-index: 1; height: 495px; width: 100%; background: url(../common/local_assets/img/wire2_content_bg.jpg) no-repeat;}
+        .contentLarge {font-size: 14px; font-family: arial; font-weight: bold;}
+        .contentLargeSpaced {font-size: 14px; font-family: arial; font-weight: bold; line-height: 22px;}
+        .contentXLarge {font-size: 18px; font-family: arial; font-weight: bold;}
+        .contentXXLarge {font-size: 24px; font-family: arial; font-weight: bold;}
+        .contentXXXLarge {font-size: 30px; font-family: arial; font-weight: bold;}
+        .contentSmall {font-size: 11px; font-family: arial;}
+        .contentTiny {font-size: 10px; font-family: arial;}
+        a.contentHref {color: #00209F; font-family: arial;}
+        a.contentHref: hover {color: #0173F3; text-decoration: none;}
+        .formInputText {border: 1px solid #00209F; background-color: #FFF; padding: 2px;}
+        .formInputTextFocus {border-left: 1px solid #666; border-top: 1px solid #666; border-right: 1px solid #CCC; border-bottom: 1px solid #CCC; background-color: #FBF1AD; padding: 2px;}
+        .formInputText {border: 1px solid #00209F; background-color: #FFF; padding: 2px;}
+        #content_right {position: absolute; 	top: 124px; 	left: 500px; width: 492px;}
+        #content_right_iframe {background-image: url(local_assets/img/wire2_content_right_bg.gif); width: 250px; height: 288px;}
+        .cartText {font-size: 12px; font-family: arial;}
+        .feedback {font-size: 11px; font-weight: bold; font-family: arial; color: 006600;}
+        a.contentHref {color: #00209F; font-family: arial;}
+        a.contentHref: hover {color: #0173F3; text-decoration: none;}
+        .formInputText {border: 1px solid #00209F; background-color: #FFF; padding: 2px;}
+        .formInputTextFocus {border-left: 1px solid #666; border-top: 1px solid #666; border-right: 1px solid #CCC; 	border-bottom: 1px solid #CCC; background-color: #FBF1AD; padding: 2px;}
+        .formInputTextFocusPIN {border-left: 1px solid #666; border-top: 1px solid #666; border-right: 1px solid #CCC; border-bottom: 1px solid #CCC; background-color: #FBF1AD; padding: 2px;}
+        .formText {font-size: 11px; font-family: arial;}
+        .formTextLarge {font-size: 12px; font-family: arial;}
+        .formTextSub {font-size: 10px; font-family: arial;}
+        .fieldLabel {font-weight: normal; font-size: 11px; font-family: arial;}
+        .italic {font-style: italic;}
+        .pageTitle {font-size: 14px; font-weight: bold; 	font-family: arial;}
+        .pageTitleLarge {font-size: 16px; font-weight: bold; font-family: arial;}
+        .sectionTitleAltColor {color: #FF5F00; font-size: 14px; font-weight: bold; font-family: arial;}
+        .sectionTitleAltColorLarge {color: #FF5F00; font-size: 16px; font-weight: bold; 	font-family: arial;}
+        .sectionTitle {font-size: 14px; font-weight: bold; font-family: arial;}
+        .sectionTitleColor {color: #00209F; font-size: 14px; font-weight: bold; 	font-family: arial;}
+        .sectionTitleColorLarge {color: #00209F; font-size: 16px; font-weight: bold; font-family: arial;}
+        .sectionTitleColorXLarge {color: #00209F; font-size: 20px; font-weight: bold; font-family: arial;}
+        .smallerText {font-size: smaller; font-weight: lighter;}
+        .subTitle {font-size: 12px; font-weight: bold; font-family: arial;}
+        .toolTip {color: White; font-size: 11px; font-family: arial;}
+        .toolTipTitle {color: White; font-size: 14px; font-weight: bold; font-family: arial;}
+        .welcomeText {color: White; font-size: 16px; font-family: arial;}
+        .welcomeLink {color: White; font-size: 14px; font-family: arial; display: block; width: 100%;}
+        a.welcomeLink: hover {color: White; font-size: 14px; font-family: arial; text-decoration: none;}
+        .welcomeTextSm {color: White; font-size: 14px; font-family: arial;}
+        .white {color: White;}
+        #rivetBottomLeft {position: absolute; left: 5px; bottom: 6px; width: 18px; height: 18px; filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../common/local_assets/img/rivet_bottom_left.png',sizingMethod='scale');}
+        #rivetBottomRight {position: absolute; right: 3px; bottom: 6px; width: 18px; height: 18px; filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../common/local_assets/img/rivet_bottom_right.png',sizingMethod='scale');}
+        #rivetTopRight {display: none; position: absolute; right: 3px; top: 6px; width: 18px; height: 18px; filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../common/local_assets/img/rivet_bottom_right.png',sizingMethod='scale');}
+        html>body #rivetBottomLeft {background: url(../common/local_assets/img/rivet_bottom_left.png);}
+        html>body #rivetBottomRight {background: url(../common/local_assets/img/rivet_bottom_right.png);}
+        html>body #rivetTopRight {background: url(../common/local_assets/img/rivet_bottom_right.png);}
+
+        /* buttons */
+        #back_button {position:absolute;bottom:30px;left:36px;z-index:2;}
+        #back_button img {cursor:pointer;}
+
+        /* footer */
+        #footer {position:relative;z-index:2;background: url(../common/local_assets/img/wire2_footer_blank.jpg) no-repeat;width:100%;height:28px;font-family:Arial;color:#fff;font-weight:600;font-size:12px;}
+        #footerLinks {float:left;display:inline;line-height:28px;}
+        #footerLinks span {padding-left:5px;padding-right:5px;border-right:groove 2px #9cf;cursor:pointer;}
+        span#footerLastLink {border: none;}
+        #footerCopyRight {float:right;display:inline;padding-right:5px;line-height:28px; background:url(../common/local_assets/img/wire2_footer_blank.jpg) no-repeat right;}
+
+        /* netbook ui */
+        .netbookUI #content {height: 484px;}
+        .netbookUI #headerBrandImg {display: none;}
+        .netbookUI #header {background-position: 0 -100px;}
+        .netbookUI .welcomeText {font-size: 14px; padding-top: 1px;}
+
+        .netbookUI576 #content {height: 459px;}
+
+        .res800x600 {width: 788px;}
+        .res800x600 #rivetTopRight {display: block;}
+        .res800x600 #footer {font-size: 9px;}
+        .res800x600 #footerLinks span {padding-left: 3px; padding-right: 3px;}
+	
+	    /* Page specific CSS */
+	    #tabBlock {position:absolute;top:-50px;left:-50px;z-index:0;}
+        #extracting {position:absolute;left:0px;top:180px;width:100%;text-align:center;z-index:5;}
+        #extracting img {border: none;}
+	</style>
+</head>
+
+<body scroll="no" onload="Initialize();" ondragover="CancelEvent()">
+	<!--- header --->
+	<div id="header">
+		<a href="start.html">
+		    <img id="headerBrandImg" src="../common/local_assets/img/WIRE_brand.jpg" alt="" />
+		</a>
+	</div>
+    
+    <!--- content --->
+    <div id="content">
+        <div id="tabBlock" style="">
+		    <input type="button" id="tabBlockInput" name="tabBlockInput" />
+	    </div>
+	    <script type="text/javascript">document.getElementById( "tabBlockInput" ).focus();</script>
+    	
+	    <div id="extracting" style="">
+		    Esto podría tardar un minuto y sólo pasará una vez en este juego.
+		    <br />
+		    Espera mientras se extrae el juego.
+		    <br />
+		    <br />
+		    <img src="../common/local_assets/img/extracting.gif" alt="" />
+		    <br />
+		    <br />
+		    Extrayendo los archivos clave del juego...
+	    </div>
+    </div>
+	
+	<!--- footer --->	
+	<div id="footer">
+        <div id="footerLinks">
+            <span onclick="javascript:OpenRedirector('termsofuse.aspx')">Condiciones de uso</span>
+            <span onclick="javascript:OpenRedirector('eula.aspx')">EULA</span>
+            <span onclick="javascript:OpenRedirector('privacy.aspx')">Política de privacidad</span>
+            <span id="footerLastLink" onclick="javascript:window.navigate('offline_help.html')">Ayuda</span>
+        </div>
+        <div id="footerCopyRight">
+            © 1998-2009 WildTangent, Inc.  All rights reserved.
+        </div>
+    </div>
+</body>
+</html>
